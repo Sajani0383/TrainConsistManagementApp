@@ -32,4 +32,4 @@ javac -d /tmp/train-consist-classes TrainConsistManagementAppStep/src/TrainConsi
 java -cp /tmp/train-consist-classes TrainConsistManagementApp
 ```
 
-The current UC20 entry point intentionally uses an empty bogie array, so the last command demonstrates the expected `IllegalStateException` for searching an empty consist.
+The output shows one found and one not-found sample search, then catches and prints the empty-train error; the program exits normally.

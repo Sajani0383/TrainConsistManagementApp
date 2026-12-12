@@ -6,15 +6,13 @@
  * Use Case 20: Exception Handling During Search Operations
  *
  * Description:
- * This class prevents searching when no bogies exist
- * by applying fail-fast validation using exceptions.
+ * This class demonstrates successful and unsuccessful searches,
+ * then handles the empty-train case with an exception.
  *
  * At this stage, the application:
- * - Creates bogie collection
- * - Validates system state
- * - Throws exception if empty
- * - Stops invalid search operation
- * - Displays meaningful message
+ * - Searches a sample consist for present and absent bogie IDs
+ * - Validates system state before searching
+ * - Reports an empty consist without terminating the application
  *
  * This maps defensive programming using runtime exceptions.
  *
@@ -26,8 +24,21 @@ public class TrainConsistManagementApp {
         System.out.println("====================================");
         System.out.println("UC20 - Exception Handling During Search");
         System.out.println("====================================\n");
-        String[] bogieIds = {};
-        String searchId = "BG101";
+
+        String[] sampleTrain = {"BG101", "BG205", "BG310"};
+        searchBogie(sampleTrain, "BG205");
+        searchBogie(sampleTrain, "BG404");
+
+        try {
+            searchBogie(new String[0], "BG101");
+        } catch (IllegalStateException exception) {
+            System.out.println("Search error: " + exception.getMessage());
+        }
+
+        System.out.println("\nUC20 execution completed...");
+    }
+
+    private static void searchBogie(String[] bogieIds, String searchId) {
         if (bogieIds.length == 0) {
             throw new IllegalStateException("No bogies available in train. Cannot perform search.");
         }
@@ -43,6 +54,5 @@ public class TrainConsistManagementApp {
         } else {
             System.out.println("Bogie " + searchId + " not found.");
         }
-        System.out.println("\nUC20 execution completed...");
     }
 }
